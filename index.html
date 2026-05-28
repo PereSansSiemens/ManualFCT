@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Glamour Manual — Siemens Intern Knowledge Portal</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">S</div>
+                <span>InternKnowledgePortal</span>
+            </a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#hero" data-translate="nav-intro">Intro</a></li>
+                    <li><a href="#roles" data-translate="nav-roles">Roles</a></li>
+                    <li><a href="#simulator" data-translate="nav-simulator">Simulator</a></li>
+                    <li><a href="#features" data-translate="nav-features">Specs</a></li>
+                    <li><a href="#stack" data-translate="nav-architecture">Architecture</a></li>
+                    <li><a href="#quiz" data-translate="nav-quiz">Skill Test</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <!-- Language Toggle Button -->
+                <button class="lang-toggle-btn" id="lang-toggle" title="Switch Language / Canvia d'Idioma">
+                    <i class="fa-solid fa-globe"></i> <span id="lang-label">EN</span>
+                </button>
+                
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#simulator" class="btn btn-primary header-cta" data-translate="btn-try-demo">Try Live Demo</a>
+            </div>
+            <!-- Hamburger Menu Button (mobile only) -->
+            <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        <!-- Mobile Navigation Overlay -->
+        <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+            <div class="mobile-nav-content">
+                <ul>
+                    <li><a href="#hero" data-translate="nav-intro">Intro</a></li>
+                    <li><a href="#roles" data-translate="nav-roles">Roles</a></li>
+                    <li><a href="#simulator" data-translate="nav-simulator">Simulator</a></li>
+                    <li><a href="#features" data-translate="nav-features">Specs</a></li>
+                    <li><a href="#stack" data-translate="nav-architecture">Architecture</a></li>
+                    <li><a href="#quiz" data-translate="nav-quiz">Skill Test</a></li>
+                </ul>
+                <div class="mobile-nav-actions">
+                    <a href="#simulator" class="btn btn-primary" data-translate="btn-try-demo" style="width:100%; text-align:center;">Try Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-accent"></div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="eyebrow" data-translate="hero-eyebrow">Siemens Advanta Iberia</span>
+                <h1 class="hero-title" data-translate="hero-title">A Beautiful Way to Learn Your Portal</h1>
+                <p class="hero-desc" data-translate="hero-desc">Welcome to the interactive user manual for the <strong>Intern Knowledge Portal</strong>. This guide is crafted using high-contrast glassmorphism and real-time simulators so you can experience the system firsthand before writing your first entry.</p>
+                <div class="hero-actions">
+                    <a href="#simulator" class="btn btn-primary" data-translate="btn-open-sim">Open App Simulator</a>
+                    <a href="#roles" class="btn btn-secondary" data-translate="btn-explore-roles">Explore Roles</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-badge badge-1" data-translate="visual-badge-1">✦ Interactive Simulator</div>
+                <div class="visual-badge badge-2" data-translate="visual-badge-2">✦ Clean Architecture</div>
+                <div class="visual-card">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-emerald);" data-translate="visual-title">Getting Started</h3>
+                    <p style="margin-bottom: 1.5rem; font-size: 0.95rem;" data-translate="visual-desc">Learn by clicking. Choose your user role, view the articles feed, mock upload documents, and test your understanding in real-time.</p>
+                    <div style="display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; font-weight: 700; color: var(--secondary-gold);">
+                        <i class="fa-solid fa-sparkles"></i> <span data-translate="visual-footer">Let's begin the tour below</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive User Roles Section -->
+    <section class="roles-section" id="roles">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow" data-translate="roles-eyebrow">Access Levels</span>
+                <h2 class="section-title" data-translate="roles-title">Define Your Capabilities</h2>
+                <p data-translate="roles-desc">The Intern Knowledge Portal uses role-based security to deliver targeted functionality. Choose a role below to see how the interface modifies and lock overlays adjust.</p>
+            </div>
+
+            <!-- Role Tabs -->
+            <div class="role-selector">
+                <button class="role-tab active" data-role="lector">
+                    <i class="fa-solid fa-book-open"></i> <span data-translate="role-lector">Lector (Reader)</span>
+                </button>
+                <button class="role-tab" data-role="colaborador">
+                    <i class="fa-solid fa-pen-nib"></i> <span data-translate="role-colaborador">Col·laborador (Contributor)</span>
+                </button>
+                <button class="role-tab" data-role="admin">
+                    <i class="fa-solid fa-user-gear"></i> <span data-translate="role-admin">Administrador (Admin)</span>
+                </button>
+            </div>
+
+            <!-- Role Active Display Card -->
+            <div class="role-content-display">
+                <div id="role-display-pane" class="role-info-pane">
+                    <!-- Dynamic details injected by script.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE APP SIMULATOR -->
+    <section class="simulator-section" id="simulator">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="eyebrow" data-translate="sim-eyebrow">Interactive Simulator</span>
+                <h2 class="section-title" data-translate="sim-title">Try the Live Application Mockup</h2>
+                <p data-translate="sim-desc">This is a simulated workspace mirroring the actual Blazor WASM frontend. Test creating articles, exploring comment threads, and viewing PDF resources. Try switching your roles above to see buttons unlock in real-time!</p>
+            </div>
+
+            <div class="simulator-outer-frame">
+                <!-- Browser Header Decorator -->
+                <div class="simulator-header-bar">
+                    <div class="window-dots">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-yellow"></div>
+                        <div class="dot dot-green"></div>
+                    </div>
+                    <div class="browser-address">localhost:5221/dashboard</div>
+                    <div style="width: 40px;"></div>
+                </div>
+
+                <!-- Simulated App Body -->
+                <div class="sim-app">
+                    
+                    <!-- Left Sidebar Menu -->
+                    <div class="sim-sidebar">
+                        <div>
+                            <div class="sim-logo">
+                                <div class="logo-icon" style="background:#004a52; color:#00ffbd; width:24px; height:24px; font-size:0.75rem;">KP</div>
+                                <span>Knowledge Portal</span>
+                            </div>
+                            <ul class="sim-menu">
+                                <li class="sim-menu-item active" data-pane="articles">
+                                    <i class="fa-regular fa-newspaper"></i> <span data-translate="sim-articles">Articles</span>
+                                </li>
+                                <li class="sim-menu-item" data-pane="documents">
+                                    <i class="fa-regular fa-file-pdf"></i> <span data-translate="sim-documents">Documents</span>
+                                </li>
+                                <li class="sim-menu-item" data-pane="admin-panel" id="sim-menu-admin">
+                                    <i class="fa-solid fa-sliders"></i> <span data-translate="sim-admin-panel">Admin Panel</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Sidebar User Footer -->
+                        <div class="sim-user-box">
+                            <div class="sim-user-avatar" id="sim-user-avatar">L</div>
+                            <div class="sim-user-info">
+                                <h5 id="sim-user-alias">Lector Profile</h5>
+                                <span id="sim-user-role-label">Reader Role</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Workspace -->
+                    <div class="sim-workspace">
+
+                        <!-- PANELS -->
+
+                        <!-- Articles Feed Pane -->
+                        <div class="sim-content-pane active" id="pane-articles">
+                            <div class="sim-view-header">
+                                <h3 data-translate="sim-articles-header">Featured Articles</h3>
+                                <button class="sim-btn" id="btn-create-article">
+                                    <i class="fa-solid fa-plus"></i> <span data-translate="sim-btn-new-article">New Article</span>
+                                </button>
+                            </div>
+                            <div class="sim-grid" id="articles-feed-container">
+                                <!-- Cards injected by script.js -->
+                            </div>
+                        </div>
+
+                        <!-- Article Details Pane -->
+                        <div class="sim-content-pane" id="pane-article-detail">
+                            <div class="back-btn" id="btn-back-to-articles">
+                                <i class="fa-solid fa-arrow-left"></i> <span data-translate="sim-back-btn">Back to Articles</span>
+                            </div>
+                            <div id="article-detail-content">
+                                <!-- Injected dynamically by script.js -->
+                            </div>
+                        </div>
+
+                        <!-- Create/Edit Article Form Pane -->
+                        <div class="sim-content-pane" id="pane-edit-article" style="position: relative;">
+                            <!-- Lock Overlay for Readers -->
+                            <div class="lock-overlay" id="lock-editor">
+                                <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+                                <h4 class="lock-title" data-translate="sim-lock-title">Access Restricted</h4>
+                                <p style="max-width: 400px; margin: 0 auto 1.5rem auto;" data-translate="sim-lock-editor-desc">Writing and editing knowledge articles requires a <strong>Col·laborador (Contributor)</strong> or <strong>Administrador (Admin)</strong> role.</p>
+                                <button class="btn btn-secondary" onclick="document.querySelector('[data-role=colaborador]').click();" data-translate="sim-lock-editor-btn">Switch to Contributor</button>
+                            </div>
+
+                            <div class="sim-view-header">
+                                <h3 id="editor-action-title" data-translate="sim-editor-title">Create New Article</h3>
+                            </div>
+                            <form id="article-editor-form" onsubmit="event.preventDefault();">
+                                <div class="form-group">
+                                    <label for="editor-title" data-translate="sim-editor-label-title">Title</label>
+                                    <input type="text" id="editor-title" class="sim-input" placeholder="e.g. Onboarding Checklist for New Devs" required>
+                                </div>
+                                <div class="form-group">
+                                    <label data-translate="sim-editor-label-body">Rich Text Workspace (Quill WYSIWYG Simulator)</label>
+                                    <div class="editor-toolbar">
+                                        <button class="toolbar-btn" type="button" onclick="alert('Simulated Quill formatting applied: Bold')"><b>B</b></button>
+                                        <button class="toolbar-btn" type="button" onclick="alert('Simulated Quill formatting applied: Italic')"><i>I</i></button>
+                                        <button class="toolbar-btn" type="button" onclick="alert('Simulated Quill formatting applied: Underline')"><u>U</u></button>
+                                        <button class="toolbar-btn" type="button" onclick="alert('Simulated Quill formatting applied: Code')"><code>&lt;/&gt;</code></button>
+                                        <button class="toolbar-btn" type="button" onclick="alert('Simulated Quill formatting applied: Link')"><i class="fa-solid fa-link"></i></button>
+                                    </div>
+                                    <textarea id="editor-body" class="editor-textarea" placeholder="Write your instructions or knowledge base guidelines here..." required></textarea>
+                                </div>
+                                <div class="editor-actions">
+                                    <button class="sim-btn" style="background:#bfc9c3; color:#1b1c1c;" id="btn-cancel-edit" type="button" data-translate="sim-editor-cancel">Cancel</button>
+                                    <button class="sim-btn" id="btn-save-article" type="submit" data-translate="sim-editor-save">Save Entry</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Documents List Pane -->
+                        <div class="sim-content-pane" id="pane-documents">
+                            <div class="sim-view-header">
+                                <h3 data-translate="sim-doc-header">Technical PDF Resources</h3>
+                                <span style="font-size: 0.8rem; color: #6f797a;" id="doc-uploader-header">Upload requires Contributor/Admin</span>
+                            </div>
+
+                            <!-- Simulated PDF Upload Area -->
+                            <div class="upload-form" id="sim-upload-container">
+                                <div class="lock-overlay" id="lock-uploader">
+                                    <div class="lock-icon"><i class="fa-solid fa-lock"></i></div>
+                                    <h4 class="lock-title" data-translate="sim-lock-title">Upload Restricted</h4>
+                                    <p style="max-width: 400px; margin: 0 auto 1.5rem auto;" data-translate="sim-lock-uploader-desc">Uploading technical manuals requires <strong>Col·laborador</strong> or <strong>Admin</strong> privileges.</p>
+                                    <button class="btn btn-secondary" onclick="document.querySelector('[data-role=colaborador]').click();" data-translate="sim-lock-editor-btn">Switch to Contributor</button>
+                                </div>
+                                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2rem; color: #00646e; margin-bottom: 0.5rem;"></i>
+                                <p style="font-size: 0.85rem; font-weight: 600; color: #004a52;" data-translate="sim-upload-drag">Drag and drop PDF manual or click to browse</p>
+                                <p style="font-size: 0.7rem; color: #6f797a;" data-translate="sim-upload-limit">PostgreSQL limits uploads up to 20MB for optimization</p>
+                            </div>
+
+                            <div class="doc-list" id="sim-doc-list">
+                                <!-- Documents rows injected by script.js -->
+                            </div>
+
+                            <!-- Simulated Inline PDF Viewer -->
+                            <div class="doc-preview-modal" id="doc-preview-modal" style="display: none;">
+                                <div class="doc-preview-header">
+                                    <span id="preview-doc-title">Document Viewer (iframe simulator)</span>
+                                    <a href="#" id="btn-download-pdf" class="sim-btn" style="padding:0.15rem 0.5rem; font-size:0.7rem; background:#004a52;"><i class="fa-solid fa-download"></i> Download</a>
+                                </div>
+                                <div class="doc-preview-body">
+                                    <div class="lock-icon" style="animation:none; margin:0;"><i class="fa-regular fa-file-pdf"></i></div>
+                                    <span style="font-weight:700; margin-left: 1rem;" id="preview-iframe-text">Simulated PDF rendering via iframe viewport...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Admin Panel Pane -->
+                        <div class="sim-content-pane" id="pane-admin-panel" style="position: relative;">
+                            <div class="lock-overlay" id="lock-admin">
+                                <div class="lock-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                <h4 class="lock-title" data-translate="sim-lock-admin-title">Administrator Access Only</h4>
+                                <p style="max-width: 400px; margin: 0 auto 1.5rem auto;" data-translate="sim-lock-admin-desc">Changing user access parameters, privilege tokens, and editing general system properties requires the <strong>Administrador (Admin)</strong> role.</p>
+                                <button class="btn btn-secondary" onclick="document.querySelector('[data-role=admin]').click();" data-translate="sim-lock-admin-btn">Become Administrator</button>
+                            </div>
+
+                            <div class="sim-view-header">
+                                <h3 data-translate="sim-admin-title">User Privileges Manager</h3>
+                            </div>
+                            <p style="font-size: 0.85rem; margin-bottom: 1.5rem;" data-translate="sim-admin-desc">Adjust the permissions and authorization states for team accounts connected to your knowledge repository.</p>
+                            
+                            <div class="doc-list">
+                                <div class="doc-row">
+                                    <div class="doc-info">
+                                        <div class="sim-user-avatar" style="background:#e06c75;">PV</div>
+                                        <div>
+                                            <span class="doc-name">Pere Vaquer (Pere V.)</span>
+                                            <div style="font-size:0.7rem; color:#6f797a;">pere.vaquer@siemens-advanta.com</div>
+                                        </div>
+                                    </div>
+                                    <select class="sim-input" style="max-width:180px; padding:0.25rem;" onchange="alert('User privilege token updated!')">
+                                        <option value="admin" selected>Administrador</option>
+                                        <option value="colaborador">Col·laborador</option>
+                                        <option value="lector">Lector</option>
+                                    </select>
+                                </div>
+                                <div class="doc-row">
+                                    <div class="doc-info">
+                                        <div class="sim-user-avatar" style="background:#98c379;">GA</div>
+                                        <div>
+                                            <span class="doc-name">Guillem Alomar (Mentor)</span>
+                                            <div style="font-size:0.7rem; color:#6f797a;">guillem.alomar@siemens-advanta.com</div>
+                                        </div>
+                                    </div>
+                                    <select class="sim-input" style="max-width:180px; padding:0.25rem;" onchange="alert('User privilege token updated!')">
+                                        <option value="admin">Administrador</option>
+                                        <option value="colaborador" selected>Col·laborador</option>
+                                        <option value="lector">Lector</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY DYNAMIC FEATURES GRID -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="eyebrow" data-translate="features-eyebrow">Technical Architecture</span>
+                <h2 class="section-title" data-translate="features-title">Core Features & Specifications</h2>
+                <p data-translate="features-desc">Derived directly from the PDF design records, these elements form the functional framework of the Knowledge Portal.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3 data-translate="f1-title">Rich Text Writing (Quill)</h3>
+                    <p data-translate="f1-desc">Enables editors to format structured guides, insert links, highlight key sections, and create lists. Formatted entries output standard clean HTML metadata.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-file-shield"></i></div>
+                    <h3 data-translate="f2-title">Technical Manuals (PostgreSQL Bytea)</h3>
+                    <p data-translate="f2-desc">PDF guidelines are converted and stored as binary raw sequences in the database. Features built-in iframe preview streams so readers don't need external programs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3 data-translate="f3-title">High Performance Queries</h3>
+                    <p data-translate="f3-desc">Designed with filtered queries mapping category types and content tags. Minimizes indexing latency, making information search instant.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-regular fa-comments"></i></div>
+                    <h3 data-translate="f4-title">Collaborative Notes</h3>
+                    <p data-translate="f4-desc">Contains active comments sections per item. Encourages interns and mentors to solve technical queries, and update onboarding steps interactively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK VISUALIZER SECTION -->
+    <section class="stack-section" id="stack">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="eyebrow" data-translate="stack-eyebrow">Full Software Stack</span>
+                <h2 class="section-title" data-translate="stack-title">The Engineering Stack Map</h2>
+                <p data-translate="stack-desc">Click on any component in the node path to reveal its implementation details, deployment endpoints, or database structures.</p>
+            </div>
+
+            <div class="stack-flow">
+                <div class="stack-node" data-node="frontend">
+                    <div class="stack-node-icon"><i class="fa-brands fa-chrome"></i></div>
+                    <h4>Blazor WebAssembly</h4>
+                    <span style="font-size: 0.8rem; color: var(--secondary-gold); font-weight: 700;" data-translate="stack-node-front">Frontend Shell</span>
+                </div>
+                <div class="stack-arrow"><i class="fa-solid fa-arrows-left-right"></i></div>
+                <div class="stack-node" data-node="backend">
+                    <div class="stack-node-icon"><i class="fa-solid fa-gears"></i></div>
+                    <h4>ASP.NET Core Web API</h4>
+                    <span style="font-size: 0.8rem; color: var(--secondary-gold); font-weight: 700;" data-translate="stack-node-back">Logic Engine</span>
+                </div>
+                <div class="stack-arrow"><i class="fa-solid fa-arrows-left-right"></i></div>
+                <div class="stack-node" data-node="database">
+                    <div class="stack-node-icon"><i class="fa-solid fa-database"></i></div>
+                    <h4>PostgreSQL Database</h4>
+                    <span style="font-size: 0.8rem; color: var(--secondary-gold); font-weight: 700;" data-translate="stack-node-db">Data Warehouse</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Node Info display -->
+            <div class="role-content-display" id="stack-node-details" style="margin-top: 3rem; display: none;">
+                <!-- Filled dynamically by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE KNOWLEDGE QUIZ -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="eyebrow" data-translate="quiz-eyebrow">Interactive Quiz</span>
+                <h2 class="section-title" data-translate="quiz-title">Test Your System Knowledge!</h2>
+                <p data-translate="quiz-desc">How well do you know the Intern Knowledge Portal? Take this quick gamified quiz to verify your onboarding preparedness.</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Quiz Active Screen -->
+                <div id="quiz-active-pane">
+                    <div class="quiz-header">
+                        <span style="font-weight: 700; color: var(--primary-emerald);" id="quiz-question-num">Question 1 of 5</span>
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" id="quiz-progress-indicator"></div>
+                        </div>
+                        <span style="font-weight: 700; color: var(--secondary-gold);" id="quiz-score-indicator">Score: 0</span>
+                    </div>
+                    <h3 class="quiz-question" id="quiz-question-text">Loading question text...</h3>
+                    <div class="quiz-options" id="quiz-options-container">
+                        <!-- Options injected by script.js -->
+                    </div>
+                </div>
+
+                <!-- Quiz Results Screen -->
+                <div class="quiz-results" id="quiz-results-pane">
+                    <div class="quiz-score-circle">
+                        <span class="quiz-score-num" id="quiz-score-final">0/5</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--secondary-gold); margin-top: 0.25rem;" data-translate="quiz-correct-label">CORRECT</span>
+                    </div>
+                    <h3 class="section-title" id="quiz-verdict-title">Well Done!</h3>
+                    <p style="margin-bottom: 2rem;" id="quiz-verdict-desc">You are fully prepared to navigate and contribute to the Siemens Knowledge Portal.</p>
+                    <button class="btn btn-primary" id="btn-restart-quiz" data-translate="quiz-retry">Retry Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordions -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header" style="text-align: center;">
+                <span class="eyebrow" data-translate="faq-eyebrow">Quick Answers</span>
+                <h2 class="section-title" data-translate="faq-title">Frequently Asked Questions</h2>
+                <p data-translate="faq-desc">Got a question about the Intern Knowledge Portal system setup or limitations?</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-trigger" data-translate="faq-q1">What is the upload size limit for PDF documents?</button>
+                    <div class="faq-content">
+                        <p data-translate="faq-a1">Although PostgreSQL BYTEA variables support files up to 1GB, the application has set a hard limit of <strong>20MB</strong> per document to ensure high system speed, fast queries, and zero load lag. This size is more than enough to handle technical manuals of 300 to 400 pages.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" data-translate="faq-q2">Who can create or edit articles?</button>
+                    <div class="faq-content">
+                        <p data-translate="faq-a2">Only users registered with <strong>Col·laborador (Contributor)</strong> or <strong>Administrador (Admin)</strong> status can create or edit entries. Readers (Lectors) have read-only access but are welcome to use the interactive comments section to collaborate and ask questions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger" data-translate="faq-q3">Where is the system deployed?</button>
+                    <div class="faq-content">
+                        <p data-translate="faq-a3">For cost-efficiency and reliable scaling, the application uses free cloud infrastructure tiers: the ASP.NET Core backend is hosted on <strong>Render</strong>, while the compiled static Blazor WebAssembly files representing the client frontend are deployed onto <strong>GitHub Pages</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4 data-translate="footer-title">Siemens Intern Knowledge Portal Manual</h4>
+                    <p style="color: #bfc9c3; font-size: 0.95rem; margin-top: 0.5rem; max-width: 450px;" data-translate="footer-desc">A project realized by Pere Vaquer Sans under the guidance of Guillem Alomar Cladera at Pau Casesnoves professional center.</p>
+                </div>
+                <div class="footer-links">
+                    <h5 data-translate="footer-nav-header">Quick Navigation</h5>
+                    <ul>
+                        <li><a href="#hero" data-translate="nav-intro">Manual Intro</a></li>
+                        <li><a href="#roles" data-translate="nav-roles">Access Profiles</a></li>
+                        <li><a href="#simulator" data-translate="nav-simulator">Live Simulator</a></li>
+                        <li><a href="#quiz" data-translate="nav-quiz">Preparation Test</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5 data-translate="footer-details-header">System Details</h5>
+                    <ul>
+                        <li data-translate="fd-1">Language: C# (Blazor WASM / Web API)</li>
+                        <li data-translate="fd-2">Database: PostgreSQL</li>
+                        <li data-translate="fd-3">Hosting: Render & GitHub Pages</li>
+                        <li data-translate="fd-4">Theme: Editorial Emerald & Gold</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer-copy">&copy; 2026 Pere Vaquer Sans. Made with elegance for Siemens Advanta Iberia. Inspired by Stitch design system.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
